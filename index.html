@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adeel Akram | Hospitality Management & Operations Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f1c2e;
+      --navy-light: #1a2c44;
+      --gold: #c6a15b;
+      --gold-soft: #e2c896;
+      --cream: #f8f6f2;
+      --white: #ffffff;
+      --text-dark: #1f2933;
+      --text-muted: #52606d;
+      --border: #e4e0d8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    header {
+      background: rgba(15, 28, 46, 0.96);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(198, 161, 91, 0.3);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-soft);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-soft);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 5rem 1.5rem;
+    }
+
+    .hero-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 0.25rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      color: #d9e2ec;
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.65rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-soft);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(226, 200, 150, 0.7);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Profile Photo Placeholder */
+    .photo-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-frame {
+      width: 290px;
+      height: 360px;
+      border: 2px solid var(--gold);
+      padding: 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      position: relative;
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      background: #243b55;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #cbd5e1;
+      padding: 1.25rem;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none; /* Change to display: block when you add your image */
+    }
+
+    .photo-placeholder-text {
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .photo-placeholder-text strong {
+      display: block;
+      color: var(--gold-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header .label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      color: var(--navy);
+      margin-top: 0.4rem;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+    }
+
+    .about-card p + p {
+      margin-top: 1rem;
+    }
+
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.94rem;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .info-list span:first-child {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .info-list span:last-child {
+      color: var(--navy);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Competency Cards */
+    .alt-bg {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.75rem;
+    }
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Bridge Table */
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .bridge-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .bridge-item .from {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .bridge-item h4 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bridge-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact-section .section-header h2 {
+      color: var(--white);
+    }
+
+    .contact-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(198, 161, 91, 0.45);
+      border-radius: 6px;
+      padding: 1.4rem 2rem;
+      min-width: 260px;
+    }
+
+    .contact-box small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-soft);
+      font-size: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-box a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .contact-box a:hover {
+      color: var(--gold-soft);
+    }
+
+    footer {
+      background: #0a1421;
+      color: #9fb3c8;
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .about-grid,
+      .cards-grid,
+      .bridge-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 3.5rem 1.5rem;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Adeel Akram</a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#competencies">Hospitality Focus</a></li>
+          <li><a href="#value">IT to Hospitality</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-tag">Aspiring 3–5 Star Hotel Manager</span>
+        <h1>Adeel Akram</h1>
+        <p>
+          Results-driven professional transitioning from a decade of IT systems, data analysis, and process optimization into <strong>hospitality management</strong>. Dedicated to elevating guest satisfaction, operational efficiency, and property profitability in 3- to 5-star hotel environments.
+        </p>
+        <div class="btn-group">
+          <a href="#contact" class="btn btn-primary">Contact Me</a>
+          <a href="#competencies" class="btn btn-outline">View Focus Areas</a>
+        </div>
+      </div>
+
+      <!-- Profile Photo Holder -->
+      <div class="photo-wrapper">
+        <div class="photo-frame">
+          <div class="photo-inner">
+            <!-- TO ADD YOUR PHOTO: 
+                 1. Save your photo as "profile.jpg" in the same folder as index.html.
+                 2. Uncomment the <img> tag below and change display:none in CSS to display:block.
+                 3. Remove the <div class="photo-placeholder-text"> block. -->
+            <img src="profile.jpg" alt="Adeel Akram - Hospitality Management" />
+            <div class="photo-placeholder-text">
+              <strong>Your Photo Here</strong>
+              Replace with your professional headshot<br />
+              (Recommended: 600 × 750 px, JPG/PNG)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Profile</span>
+        <h2>Analytical Precision Meets Guest Excellence</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <p>
+            With a Master's degree in Computer Science and over 10 years of experience managing complex backend systems, reliability, and workflows, I bring a structured, calm, and solution-oriented mindset to <strong>hotel and hospitality operations</strong>.
+          </p>
+          <p>
+            Modern 3- to 5-star hotels rely on seamless coordination between people, processes, and technology. I am committed to building my career in managerial roles—such as <strong>Front Office Management, Assistant Hotel Manager, or Operations Lead</strong>—where I can oversee daily property standards, optimize team workflows, and contribute directly to guest loyalty and financial performance.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <ul class="info-list">
+            <li><span>Name</span><span>Adeel Akram</span></li>
+            <li><span>Education</span><span>Master's Degree</span></li>
+            <li><span>Target Roles</span><span>Hotel & Ops Management</span></li>
+            <li><span>Sector Focus</span><span>3-Star to 5-Star Hotels</span></li>
+            <li><span>Location</span><span>Lahore, Pakistan</span></li>
+            <li><span>Availability</span><span>Open to Opportunities</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Competencies -->
+  <section id="competencies" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Hospitality Readiness</span>
+        <h2>Core Management Focus Areas</h2>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Property & Front Office Ops</h3>
+          <p>
+            Committed to smooth daily execution across reception, guest relations, housekeeping coordination, and cross-departmental communication under high-pressure service standards.
+          </p>
+        </div>
+        <div class="card">
+          <h3>KPIs, P&L & Revenue Mindset</h3>
+          <p>
+            Strong quantitative foundation supporting data-driven tracking of <strong>Occupancy, ADR, RevPAR, and GOP</strong>, budget discipline, variance analysis, and cost-control initiatives.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Hospitality Tech & Systems</h3>
+          <p>
+            Rapid mastery of Property Management Systems (PMS), Central Reservation Systems (CRS), guest experience platforms, reporting dashboards, and workflow automation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IT to Hospitality Bridge -->
+  <section id="value">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Transferable Advantage</span>
+        <h2>Why My IT Background Adds Value to Hotels</h2>
+      </div>
+      <div class="bridge-grid">
+        <div class="bridge-item">
+          <div class="from">From Systems Architecture</div>
+          <h4>SOP Compliance & Quality Control</h4>
+          <p>Designing reliable software systems translates directly into maintaining strict brand standards, checklists, and consistent service delivery across shifts.</p>
+        </div>
+        <div class="bridge-item">
+          <div class="from">From Data & Analytics</div>
+          <h4>Financial & Performance Reporting</h4>
+          <p>A Master's-level analytical background makes interpreting occupancy trends, labor costs, and daily P&L metrics second nature.</p>
+        </div>
+        <div class="bridge-item">
+          <div class="from">From Incident Management</div>
+          <h4>Calm Problem-Solving Under Pressure</h4>
+          <p>Resolving live production issues mirrors handling urgent guest escalations, maintenance disruptions, or peak-season check-in surges calmly and decisively.</p>
+        </div>
+        <div class="bridge-item">
+          <div class="from">From Workflow Automation</div>
+          <h4>Operational Efficiency & Staff Enablement</h4>
+          <p>Identifying repetitive bottlenecks and leveraging digital tools frees up front-line teams to focus on warm, personalized guest hospitality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Get In Touch</span>
+        <h2>Let's Discuss How I Can Contribute to Your Property</h2>
+      </div>
+      <div class="contact-cards">
+        <div class="contact-box">
+          <small>Mobile / WhatsApp</small>
+          <a href="tel:+923314392949">+92 331-4392-949</a>
+        </div>
+        <div class="contact-box">
+          <small>Email</small>
+          <a href="mailto:adeel.akram.malik@gmail.com">adeel.akram.malik@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2027 Adeel Akram. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
